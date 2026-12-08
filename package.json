@@ -31,7 +31,7 @@
     "cartography"
   ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "peerDependencies": {
     "chart.js": ">=3.0.0",
     "ol": ">=10.0.0"
