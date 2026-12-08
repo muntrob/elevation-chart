@@ -1,0 +1,309 @@
+/* Chart container styles */
+#chartContainer {
+  position: relative !important;
+  height: 300px;
+  margin: 10px 0;
+}
+
+/* Fullscreen container */
+#outerChartContainer.fullscreen-bg {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: rgb(192, 192, 192, 0.8);
+  display: flex;
+  flex-direction: column;
+}
+
+#outerChartContainer {
+  position: relative !important;
+}
+
+/* Fullscreen title */
+#chartTitle {
+  display: none; /* hidden in normal mode */
+  width: 100%;
+  background: black;
+  color: white;
+  font-size: 30pt;
+  font-weight: bold;
+  padding: 25px 0;
+  padding-left: 50px;
+  text-align: left;
+  z-index: 20;
+  flex-shrink: 0; /* don't shrink title */
+}
+
+/* Chart canvas should fill remaining space */
+#chartContainer.fullscreen-chart {
+  flex: 1;
+  height: auto;
+  padding: 5vh 3vw;
+}
+
+/* Button container layout */
+#buttonContainer {
+  display: flex;
+  justify-content: space-between; /* optional: adds spacing */
+  gap: 10px; /* optional: spacing between buttons */
+  margin-top: 10px;
+}
+
+#buttonContainer > * {
+  flex: 1; /* makes all children equal width */
+  justify-content: center;
+  height: 40px;
+}
+
+/* Chart control button styles */
+.chart-control {
+  margin: 0 10px 0 0;
+  height: 40px;
+  padding: 0 10px;
+  line-height: 40px;
+  font-size: 14.4pt;
+  color: #fff;
+  background-color: #0074d9;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  border-radius: 3px;
+}
+
+.chart-control.clicked {
+  background-color: rgba(14, 68, 149, 0.8);
+}
+
+.chart-control.enabled {
+  background-color: #0074d9;
+}
+
+.chart-control:disabled {
+  color: rgba(121, 178, 252, 0.7);
+  background-color: #0074d9;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.chart-control:hover:not(:disabled),
+.chart-control:focus:not(:disabled) {
+  background-color: rgba(14, 68, 149, 0.8);
+  animation: buttonPulse 0.3s;
+}
+
+/* Animation for button feedback */
+@keyframes buttonPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Chart info text */
+#chartInfo {
+  text-align: left;
+  font-size: 10pt;
+  color: rgb(50, 50, 50);
+  padding-top: 20px;
+}
+
+/* Loading overlay styles - make it cover only the canvas area */
+#chartLoadingOverlay {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 9999 !important;
+  display: none !important; /* Start hidden */
+  justify-content: center !important;
+  align-items: center !important;
+  /* background-color: rgba(255, 255, 255, 0.9) !important; */
+  box-sizing: border-box !important;
+}
+
+#chartLoadingOverlay.show {
+  display: flex !important;
+}
+
+#chartLoadingOverlay #loadimg {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#elevationChart {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+/* New window chart styles */
+.new-window-body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+
+.new-window-chart-container {
+  width: 100%;
+  height: calc(100vh - 100px);
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.new-window-chart-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.new-window-chart-canvas {
+  width: 100% !important;
+  height: calc(100% - 60px) !important;
+}
+
+.new-window-chart-controls {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.new-window-control {
+  background-color: #0074d9;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  margin: 0 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.new-window-control:hover {
+  background-color: #0056b3;
+}
+
+.new-window-control:active {
+  transform: scale(0.98);
+}
+
+/* Fullscreen-only download button */
+.fullscreen-download-btn {
+  display: none;
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  z-index: 100;
+  font-size: 18pt;
+  padding: 10px 18px;
+  border-radius: 6px;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.fullscreen-download-btn:hover {
+  opacity: 1;
+}
+
+#outerChartContainer.fullscreen-bg .fullscreen-download-btn {
+  display: flex;
+}
+
+/* Fullscreen-only CSV export button */
+.fullscreen-csv-btn {
+  display: none;
+  position: absolute;
+  top: 30px;
+  right: 90px;
+  z-index: 100;
+  font-size: 18pt;
+  padding: 10px 18px;
+  border-radius: 6px;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.fullscreen-csv-btn:hover {
+  opacity: 1;
+}
+
+#outerChartContainer.fullscreen-bg .fullscreen-csv-btn {
+  display: flex;
+}
+
+/* Chart info container styles */
+.chart-info-container {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  border-top: 1px solid #495057;
+  margin-top: 10px;
+  border-radius: 0 0 4px 4px;
+  font-size: 14px;
+}
+
+.chart-info-item {
+  text-align: center;
+  flex: 1;
+}
+
+.info-label {
+  font-weight: bold;
+  color: #495057;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.info-value {
+  color: #495057;
+  font-size: 14px;
+  text-align: center;
+  background-color: transparent;
+  border: none;
+}
+
+.info-value:focus {
+  outline: none;
+}
+
+/* Hover effect for info values */
+.info-value:hover {
+  background-color: #e9ecef;
+  border-radius: 4px;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  .chart-info-container {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .chart-info-item {
+    text-align: left;
+  }
+  
+  .info-label {
+    display: inline;
+    margin-right: 5px;
+  }
+}
+
+.sampling-distance-input {
+  display: inline-flex;
+}
+
+#samplingDistanceValue {
+  width: 5rem;
+  text-align: center;
+}

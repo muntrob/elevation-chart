@@ -1,0 +1,45 @@
+{
+  "name": "elevation-chart",
+  "version": "1.0.0",
+  "description": "A reusable elevation profile charting library for geospatial applications",
+  "main": "index.js",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./index.js"
+    },
+    "./css": {
+      "import": "./index.css"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muntrob/elevation-chart.git"
+  },
+  "keywords": [
+    "elevation",
+    "chart",
+    "geospatial",
+    "openlayers",
+    "cartography"
+  ],
+  "author": "",
+  "license": "ISC",
+  "peerDependencies": {
+    "chart.js": ">=3.0.0",
+    "ol": ">=10.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}
