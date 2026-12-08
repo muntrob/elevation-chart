@@ -8,9 +8,7 @@
     ".": {
       "import": "./index.js"
     },
-    "./css": {
-      "import": "./index.css"
-    }
+    "./index.css": "./index.css"
   },
   "files": [
     "index.js",
