@@ -10,7 +10,7 @@ import Feature from 'ol/Feature';
 import Point from 'ol/geom/Point';
 import { getDistance } from 'ol/sphere'; // Add this import
 import { getTransform } from 'ol/proj';
-import './elevationChart.css'; // Import CSS for the chart
+import './index.css'; // Import CSS for the chart
 
 
 //--------------------------------------------------------------------------
@@ -703,7 +703,7 @@ function openChartInNewWindow() {
   }
 
   // Get the path to your CSS file (adjust path as needed)
-  const cssPath = new URL('./elevationChart.css', import.meta.url).href;
+  const cssPath = new URL('./index.css', import.meta.url).href;
 
   // Write simple HTML that references your existing CSS
   newWindow.document.write(`
